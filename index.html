@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yasmin Davet</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+  <!-- GİRİŞ EKRANI -->
+  <section class="giris-screen" id="girisScreen">
+    <button class="giris-hitarea" id="girisEnterBtn" aria-label="Davetiyeye gir">
+      <img src="./giris.svg" alt="Giriş görseli" class="giris-image">
+    </button>
+  </section>
+
+  <!-- ANA SİTE -->
+  <div class="site-shell" id="siteShell" aria-hidden="true">
+    <main class="page">
+      <section class="info-card">
+
+        <div class="info-label">Nişanımıza Kalan Süre</div>
+        <div class="divider"></div>
+
+        <div class="countdown">
+          <div class="count-box">
+            <span class="count-num" id="days">00</span>
+            <span class="count-text">GÜN</span>
+          </div>
+
+          <div class="count-box">
+            <span class="count-num" id="hours">00</span>
+            <span class="count-text">SAAT</span>
+          </div>
+
+          <div class="count-box">
+            <span class="count-num" id="minutes">00</span>
+            <span class="count-text">DAKİKA</span>
+          </div>
+
+          <div class="count-box">
+            <span class="count-num" id="seconds">00</span>
+            <span class="count-text">SANİYE</span>
+          </div>
+        </div>
+
+        <nav class="floating-nav">
+          <ul>
+            <li class="list" data-panel="home">
+              <a href="#">
+                <span class="icon">
+                  <ion-icon name="home-outline"></ion-icon>
+                </span>
+                <span class="text">Anasayfa</span>
+              </a>
+            </li>
+
+            <li class="list" data-panel="location">
+              <a href="#">
+                <span class="icon">
+                  <ion-icon name="location-outline"></ion-icon>
+                </span>
+                <span class="text">Konum</span>
+              </a>
+            </li>
+
+            <li class="list" data-panel="whatsapp">
+              <a href="#">
+                <span class="icon">
+                  <ion-icon name="logo-whatsapp"></ion-icon>
+                </span>
+                <span class="text">İletişim</span>
+              </a>
+            </li>
+
+            <li class="list" data-panel="memory">
+              <a href="#">
+                <span class="icon">
+                  <ion-icon name="images-outline"></ion-icon>
+                </span>
+                <span class="text">Hatıra</span>
+              </a>
+            </li>
+
+            <li class="list" data-panel="design">
+              <a href="#">
+                <span class="icon">
+                  <ion-icon name="logo-instagram"></ion-icon>
+                </span>
+                <span class="text">Design</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- KONUM -->
+  <div class="sheet-overlay" id="locationOverlay"></div>
+  <section class="sheet location-sheet" id="locationSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+
+    <div class="location-sheet-inner">
+      <div class="location-badge">Konum</div>
+      <h2 class="location-title">Nişan Konumumuz</h2>
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=İskele,+Ayhan+Özerdem+Cd.+No:14,+10700+Burhaniye/Balıkesir"
+        target="_blank"
+        class="location-preview-card"
+        aria-label="Haritada konumu aç"
+      >
+        <div class="location-map-wrap">
+          <iframe
+            class="location-map-frame"
+            src="https://www.google.com/maps?q=İskele,+Ayhan+Özerdem+Cd.+No:14,+10700+Burhaniye,+Balıkesir&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            aria-label="Konum harita önizlemesi"
+          ></iframe>
+        </div>
+
+        <div class="location-info">
+          <div class="location-place">Marina Boutique Hotel</div>
+          <div class="location-address">İskele, Ayhan Özerdem Cd. No:14</div>
+          <div class="location-address">10700 Burhaniye / Balıkesir</div>
+        </div>
+      </a>
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=İskele,+Ayhan+Özerdem+Cd.+No:14,+10700+Burhaniye/Balıkesir"
+        target="_blank"
+        class="location-button"
+      >
+        Haritada Aç
+      </a>
+    </div>
+  </section>
+
+  <!-- WHATSAPP -->
+  <div class="sheet-overlay" id="whatsappOverlay"></div>
+  <section class="sheet whatsapp-sheet" id="whatsappSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+
+    <div class="whatsapp-sheet-inner">
+      <div class="whatsapp-badge">İletişim</div>
+
+      <h2 class="whatsapp-title">Bizimle İletişime Geçin</h2>
+
+      <p class="whatsapp-desc">
+        Sorularınız veya detaylı bilgi için WhatsApp üzerinden bize ulaşabilirsiniz.
+      </p>
+
+      <a
+        href="https://wa.me/905307162329"
+        target="_blank"
+        class="whatsapp-profile-card"
+        aria-label="WhatsApp sohbetini aç"
+      >
+        <div class="whatsapp-avatar-wrap">
+          <img src="./avatar.png" alt="Profil" class="whatsapp-avatar">
+        </div>
+
+        <div class="whatsapp-info">
+          <div class="whatsapp-name">Yasmin & Arda</div>
+          <div class="whatsapp-number">+90 530 716 23 29</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/905307162329" target="_blank" class="whatsapp-button">
+        Sohbet Et
+      </a>
+    </div>
+  </section>
+
+  <!-- DESIGN -->
+  <div class="sheet-overlay" id="designOverlay"></div>
+  <section class="sheet design-sheet" id="designSheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+
+    <div class="design-inner">
+      <div class="design-badge">Design</div>
+
+      <h2 class="design-title">Bu Davetiyenin Tasarımcısı</h2>
+      <p class="design-lead">Size özel dijital davetiye tasarımı için ulaşabilirsiniz.</p>
+
+      <a href="https://wa.me/905372395824" target="_blank" class="design-card">
+        <div class="design-icon">
+          <ion-icon name="logo-whatsapp"></ion-icon>
+        </div>
+
+        <div class="design-info">
+          <div class="design-name">WhatsApp</div>
+          <div class="design-subline">+90 537 239 58 24</div>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/guzidezorluu" target="_blank" class="design-card">
+        <div class="design-icon">
+          <ion-icon name="logo-instagram"></ion-icon>
+        </div>
+
+        <div class="design-info">
+          <div class="design-name">Instagram</div>
+          <div class="design-subline">@guzidezorluu</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HATIRA -->
+  <div class="sheet-overlay" id="memoryOverlay"></div>
+  <section class="sheet memory-sheet" id="memorySheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+
+    <div class="memory-sheet-inner">
+      <div class="memory-badge">Hatıra Köşesi</div>
+
+      <h2 class="memory-title">Birlikte Biriktirdiğimiz Anılar</h2>
+
+      <p class="memory-desc">
+        Bu alanda bizim için fotoğraf, video veya ses kaydı paylaşabilirsiniz.
+      </p>
+
+      <div class="memory-upload-group">
+
+        <label class="memory-upload-card" for="mediaUpload">
+          <div class="memory-upload-top">
+            <span class="memory-box-label">Fotoğraf &amp; Video</span>
+            <ion-icon name="images-outline"></ion-icon>
+          </div>
+
+          <p class="memory-upload-desc">
+            Birden fazla fotoğraf ve video seçebilirsiniz.
+          </p>
+
+          <div class="memory-upload-meta" id="mediaMeta">
+            0 fotoğraf • 0 video seçildi
+          </div>
+        </label>
+
+        <input
+          type="file"
+          id="mediaUpload"
+          accept="image/*,video/*"
+          multiple
+          hidden
+        >
+
+        <div class="memory-upload-card" id="audioRecorderCard">
+          <div class="memory-upload-top">
+            <span class="memory-box-label">Ses Kaydı</span>
+            <ion-icon name="mic-outline"></ion-icon>
+          </div>
+
+          <p class="memory-upload-desc">
+            Anında ses kaydı oluşturabilirsiniz.
+          </p>
+
+          <div class="memory-recorder-controls">
+            <button type="button" id="recordBtn" class="rec-btn rec-record">Kaydet</button>
+            <button type="button" id="pauseBtn" class="rec-btn rec-pause" disabled>Duraklat</button>
+            <button type="button" id="resumeBtn" class="rec-btn rec-resume" disabled>Devam</button>
+            <button type="button" id="stopBtn" class="rec-btn rec-stop" disabled>Bitir</button>
+          </div>
+
+          <div class="memory-upload-meta" id="audioMeta">
+            Henüz kayıt yok
+          </div>
+        </div>
+
+        <div class="memory-status-card">
+          <div class="memory-status-row">
+            <span>Toplam Seçilen</span>
+            <strong id="totalSelected">0</strong>
+          </div>
+
+          <div class="memory-status-row">
+            <span>Yüklenen</span>
+            <strong id="uploadedCount">0</strong>
+          </div>
+
+          <div class="memory-status-row">
+            <span>Kalan</span>
+            <strong id="remainingCount">0</strong>
+          </div>
+
+          <div class="memory-progress">
+            <div class="memory-progress-bar" id="memoryProgressBar"></div>
+          </div>
+
+          <p class="memory-progress-text" id="memoryProgressText">
+            Henüz dosya seçilmedi.
+          </p>
+        </div>
+
+        <button type="button" class="memory-button" id="startUploadBtn">
+          Hatıraları Yükle
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
